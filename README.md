@@ -4,6 +4,10 @@
 
 Gioco di corse arcade per browser in italiano. Le tre piste, le otto scuderie e le livree sono originali. Grafica generata su Canvas 2D a 640 × 360, simulazione a 60 Hz e suoni sintetizzati con Web Audio.
 
+| Menu principale | In gara sulla Costa Azzurra |
+| :---: | :---: |
+| [![Selezione della modalità, del circuito e della scuderia](docs/screenshots/menu.png)](docs/screenshots/menu.png) | [![La monoposto della Scuderia Falco in quinta posizione alla prima curva](docs/screenshots/gameplay.png)](docs/screenshots/gameplay.png) |
+
 ## Avvio locale
 
 Con Node.js 24 e npm, esegui `npm ci` e poi `npm run dev`. Apri l’indirizzo indicato da Vite.
