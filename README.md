@@ -8,6 +8,10 @@ Gioco di corse arcade per browser in italiano. Le tre piste, le otto scuderie e 
 | :---: | :---: |
 | [![Selezione della modalità, del circuito e della scuderia](docs/screenshots/menu.png)](docs/screenshots/menu.png) | [![La monoposto della Scuderia Falco in quinta posizione alla prima curva](docs/screenshots/gameplay.png)](docs/screenshots/gameplay.png) |
 
+<p align="center">
+  <img src="docs/screenshots/gameplay.gif" alt="La Scuderia Falco passa dalla sesta alla prima posizione sulla Costa Azzurra in sei secondi" width="640">
+</p>
+
 ## Avvio locale
 
 Con Node.js 24 e npm, esegui `npm ci` e poi `npm run dev`. Apri l’indirizzo indicato da Vite.
