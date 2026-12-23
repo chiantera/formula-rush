@@ -1,0 +1,487 @@
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource/press-start-2p/latin-400.css';
+:root {
+  color: #fff;
+  font:
+    700 16px 'Chakra Petch',
+    sans-serif;
+  --pixel: 'Press Start 2P', monospace;
+  --gold: #ffda25;
+  --night: #080f2b;
+  --cyan: #68e8ff;
+  --unit: min(1vw, 1.67vh);
+  background: var(--night);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  overflow: hidden;
+}
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#home,
+#scene,
+#coast,
+#track,
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+#logo,
+#car {
+  position: absolute;
+}
+#logo {
+  top: 8%;
+  left: 5%;
+  width: 52%;
+  height: 35%;
+}
+#car {
+  bottom: 4%;
+  left: 1.5%;
+  width: 60%;
+  height: 46%;
+}
+#logo canvas,
+#car canvas {
+  width: 100%;
+  height: 100%;
+}
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+button:focus-visible {
+  outline: 3px dashed white;
+  outline-offset: 3px;
+  z-index: 2;
+}
+button svg,
+#watch svg {
+  width: 1.45em;
+  height: 1.45em;
+  fill: currentColor;
+  display: block;
+}
+button:hover {
+  filter: brightness(1.17);
+}
+button:active {
+  transform: translateY(2px);
+}
+#tools {
+  position: absolute;
+  right: 3.2%;
+  top: 3.7%;
+  display: flex;
+  gap: 0.8em;
+  font-size: clamp(14px, 1.27vw, 24px);
+}
+#tools button,
+#mobile button,
+.secondary {
+  width: 2.68em;
+  height: 2.6em;
+  background: #0a1840ec;
+  border: 2px solid #799ad4;
+  box-shadow:
+    0 3px 0 #071230,
+    inset 0 0 0 2px #172755;
+  border-radius: 6px;
+}
+#tools button:hover,
+.secondary:hover {
+  color: var(--gold);
+  background: #192c65;
+}
+.panel {
+  background: linear-gradient(125deg, #142459fa, #090f30fa 74%);
+  box-shadow:
+    0 0 0 0.22em #080e29,
+    0 0.42em 0 0.2em #060d24aa,
+    inset 0 0 0 0.16em #526aa9,
+    inset 0 0 0 0.33em #1d2b58;
+  border-radius: 0.72em;
+  padding: 1.7em 1.8em;
+  font-size: clamp(13px, 1.31 * var(--unit), 32px);
+}
+#settings {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  right: 6%;
+  width: 24em;
+  max-width: 36%;
+}
+.group + .group {
+  margin-top: 1.16em;
+}
+.caption,
+.record {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+}
+.caption {
+  color: var(--cyan);
+  font-size: 0.92em;
+  letter-spacing: 0.115em;
+  margin-bottom: 0.43em;
+  line-height: 1.35;
+}
+.caption svg {
+  width: 1.32em;
+  height: 1.32em;
+  fill: currentColor;
+}
+.selector {
+  display: flex;
+  align-items: stretch;
+  background: #1a3064;
+  box-shadow:
+    0 0 0 2px #070d27,
+    inset 0 0 0 2px #3b5695;
+  border-radius: 5px;
+  height: 3.5em;
+}
+.arrow {
+  color: var(--gold);
+  width: 2.95em;
+  flex-shrink: 0;
+}
+.arrow:hover {
+  background: #324e8d;
+}
+.arrow svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.value {
+  flex: 1;
+  gap: 0.52em;
+  font-size: 1.29em;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px #080f2b;
+}
+.value svg {
+  width: 1.72em;
+  height: 1.3em;
+  flex-shrink: 0;
+}
+.record {
+  margin: 1.25em 0 1.42em;
+  color: #acbde2;
+  font-size: 0.94em;
+}
+#best {
+  margin-left: auto;
+  font-size: 0.84em;
+  color: white;
+  font-family: var(--pixel);
+}
+#watch {
+  font-size: 0.9em;
+}
+.primary {
+  font: 400 1.55em var(--pixel);
+  color: #100f2a;
+  width: 100%;
+  background: linear-gradient(#ffeb51 0 9%, #ffda24 9% 85%, #ffbc0a 85%);
+  border-radius: 4px;
+  height: 2.32em;
+  box-shadow:
+    0 0.17em 0 #e36a06,
+    0 0.17em 0 0.11em #040b26;
+  gap: 0.85em;
+}
+.primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 0.07em 0 #e36a06;
+}
+.fast {
+  width: 0.36em;
+  height: 0.83em;
+  background: currentColor;
+  box-shadow: 0.49em 0 currentColor;
+  transform: skewX(-24deg);
+  margin-right: 0.5em;
+}
+footer {
+  height: clamp(50px, 8.3dvh, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+  background: #09112e;
+  border-top: 3px solid #344476;
+  color: #cbd9fa;
+  font-size: clamp(13px, 1.18vw, 26px);
+}
+footer span,
+kbd {
+  display: inline-flex;
+  align-items: center;
+}
+kbd {
+  font: inherit;
+  font-size: 0.83em;
+  color: white;
+  border: 2px solid #6277a7;
+  border-radius: 4px;
+  background: #1d2c50;
+  min-width: 2.1em;
+  height: 1.94em;
+  justify-content: center;
+  padding: 0 0.44em;
+  box-shadow: 0 2px #465580;
+  margin-right: 0.65em;
+}
+kbd + kbd {
+  margin-left: -0.39em;
+}
+#overlay {
+  background: #040922a8;
+  display: grid;
+  place-items: center;
+}
+#dialog {
+  width: min(27em, 92vw);
+  text-align: center;
+  max-height: 92%;
+  overflow: auto;
+}
+h1 {
+  font: 1.18em/1.5 var(--pixel);
+  color: var(--gold);
+  margin: 0 0 1em;
+}
+#dialog button {
+  width: 100%;
+  margin-top: 0.95em;
+  font-size: 1.06em;
+  height: 2.85em;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+td {
+  padding: 0.32em 0.45em;
+}
+td:last-child {
+  text-align: right;
+}
+tr:nth-child(odd) {
+  background: #233565;
+}
+.mine {
+  color: var(--gold);
+}
+#track {
+  display: grid;
+  place-items: center;
+  background: #04091d;
+}
+#game {
+  width: min(100vw, 177.778dvh);
+  max-height: 100%;
+  aspect-ratio: 16/9;
+}
+body.playing footer {
+  display: none;
+}
+body.playing #tools {
+  top: 2%;
+  right: 1.5%;
+  font-size: clamp(11px, 1.08vw, 20px);
+}
+#mobile {
+  display: none;
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  padding: 0 3%;
+  justify-content: space-between;
+}
+#mobile button {
+  width: clamp(50px, 10vw, 94px);
+  height: clamp(48px, 9vw, 85px);
+  margin: 3px;
+  touch-action: none;
+  font-size: 14px;
+}
+#mobile button[data-key='gas'] {
+  background: #077953de;
+}
+#mobile button[data-key='brake'] {
+  background: #b72531de;
+}
+#mobile .held {
+  filter: brightness(1.6);
+}
+@media (pointer: coarse), (max-width: 760px) {
+  #mobile {
+    display: flex;
+  }
+  footer {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  #scene {
+    height: 58%;
+    width: 100%;
+  }
+  #coast {
+    width: 150%;
+    left: -1%;
+  }
+  #logo {
+    width: 72%;
+    left: 3%;
+    height: 29%;
+    top: 8%;
+  }
+  #car {
+    width: 93%;
+    height: 49%;
+    bottom: 4%;
+  }
+  #settings {
+    top: auto;
+    bottom: 3%;
+    right: 50%;
+    transform: translateX(50%);
+    width: 27em;
+    max-width: 92%;
+    padding: 1.15em 1.3em;
+    font-size: min(3.4vw, 1.62dvh);
+  }
+  #home {
+    background: linear-gradient(#242942, #0a1435);
+  }
+  .group + .group {
+    margin-top: 0.74em;
+  }
+  .selector {
+    height: 3.1em;
+  }
+  .record {
+    margin: 0.92em 0;
+  }
+  footer {
+    display: none;
+  }
+  #tools {
+    top: 2%;
+    font-size: 13px;
+  }
+  #track {
+    align-items: center;
+  }
+  #mobile {
+    bottom: 12%;
+  }
+  #mobile button {
+    width: 20vw;
+    height: 18vw;
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 650px) {
+  #settings {
+    font-size: min(1.39vw, 2.38dvh);
+    top: 54%;
+  }
+  #tools {
+    top: 1.8%;
+    font-size: min(2.9dvh, 14px);
+  }
+  footer {
+    display: none;
+  }
+  #dialog {
+    font-size: min(2.85dvh, 16px);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  #settings {
+    right: 9%;
+  }
+  #car {
+    width: 58%;
+  }
+}
+@media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-width: 760px) {
+  #mobile {
+    bottom: 20%;
+    padding: 0 1.5%;
+  }
+  #mobile button {
+    width: min(9vw, 16vh);
+    height: min(9vw, 15vh);
+    font-size: clamp(11px, 1.7vw, 17px);
+  }
+}
+@media (orientation: portrait) {
+  #scene {
+    height: min(58%, 113vw);
+  }
+  #settings {
+    bottom: 3%;
+    font-size: min(3.55vw, 1.7dvh);
+  }
+  #logo {
+    height: min(29%, 29vw);
+  }
+  #car {
+    height: min(49%, 48vw);
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-aspect-ratio: 3/2) and (min-height: 651px) {
+  #settings {
+    font-size: 1.425vw;
+    right: 4%;
+  }
+  #logo {
+    height: 30%;
+  }
+  #car {
+    height: 40%;
+    bottom: 8%;
+  }
+}
