@@ -1,0 +1,19 @@
+{
+  "name": "formula-rush",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1"
+  }
+}

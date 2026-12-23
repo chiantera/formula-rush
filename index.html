@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#09122e" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23ffc620%27 d=%27M10 3H30L27 10H15L14 14H24L21 20H12L9 29H2Z%27/%3E%3C/svg%3E"
+    />
+    <title>Formula Rush</title>
+  </head>
+  <body>
+    <main>
+      <section id="home" aria-label="Formula Rush">
+        <div id="scene">
+          <canvas id="coast" width="640" height="360"></canvas>
+          <div id="logo" role="img" aria-label="Formula Rush"></div>
+          <div id="car"></div>
+        </div>
+        <form class="panel" id="settings">
+          <div id="options"></div>
+          <div class="record"><span id="watch"></span>Record pista <strong id="best"></strong></div>
+          <button type="submit" class="primary" id="go">PARTI <span class="fast"></span></button>
+        </form>
+      </section>
+      <section id="track" hidden>
+        <canvas id="game" width="640" height="360" aria-label="Pista"></canvas>
+        <div id="mobile">
+          <div>
+            <button data-key="left" aria-label="Sinistra">◀</button
+            ><button data-key="right" aria-label="Destra">▶</button>
+          </div>
+          <div><button data-key="brake">FRENO</button><button data-key="gas">GAS</button></div>
+        </div>
+      </section>
+      <div id="tools">
+        <button id="pause" aria-label="Pausa" hidden></button>
+        <button id="sound" aria-label="Disattiva audio"></button>
+        <button id="full" aria-label="Schermo intero"></button>
+      </div>
+      <div id="overlay" hidden><div class="panel" id="dialog" role="dialog" aria-modal="true"></div></div>
+    </main>
+    <footer>
+      <span><kbd>←</kbd><kbd>→</kbd> Sterza</span>
+      <span><kbd>↑</kbd> Accelera</span>
+      <span><kbd>↓</kbd> Frena</span>
+      <span><kbd>SPAZIO</kbd> Freno rapido</span>
+      <span><kbd>ESC</kbd> Pausa</span>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
