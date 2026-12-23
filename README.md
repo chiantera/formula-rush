@@ -1,5 +1,7 @@
 # Formula Rush
 
+**[Gioca a Formula Rush su Vercel](https://formula-rush-gules.vercel.app/)**
+
 Gioco di corse arcade per browser in italiano. Le tre piste, le otto scuderie e le livree sono originali. Grafica generata su Canvas 2D a 640 × 360, simulazione a 60 Hz e suoni sintetizzati con Web Audio.
 
 ## Avvio locale
